@@ -1,0 +1,23 @@
+# ArgoCD Application for Wikichart. Apply once: kubectl apply -f application.yaml
+# (or create the same Application in the ArgoCD UI).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wikichart
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/TranTheTuan/wikichart-infra.git
+    targetRevision: HEAD
+    path: .
+    helm:
+      valueFiles:
+      - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

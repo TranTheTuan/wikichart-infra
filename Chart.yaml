@@ -1,0 +1,6 @@
+apiVersion: v2
+name: wikichart
+description: Wikichart (static site served by nginx), deployed by ArgoCD
+version: 0.1.0
+appVersion: "1.0.0"
+type: application
