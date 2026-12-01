@@ -2,7 +2,7 @@ replicaCount: 2
 image:
   repository: 22009988/wikichart
   # Bumped by the CD workflow in the timechart repo (sha-<7 chars of the commit>).
-  tag: latest
+  tag: sha-e7cd664
 ingress:
   host: wikichart.tonytran.xyz
 # Static files: nginx needs very little.
