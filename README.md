@@ -12,6 +12,10 @@ Helm chart that ArgoCD syncs to run Wikichart at https://wikichart.tonytran.xyz.
 
 Revert the last `chore: deploy` commit (or set `image.tag` to an earlier `sha-…`) and push. ArgoCD syncs the old image; every `sha-` tag stays on Docker Hub.
 
+## Traffic
+
+Cloudflare Tunnel route `wikichart.tonytran.xyz` → Service URL `http://192.168.1.200` (the Traefik LoadBalancer). Traefik routes by the Host header to this chart's Ingress (`ingress.className: traefik`).
+
 ## First-time setup
 
 - `kubectl apply -f application.yaml` (or create it in the ArgoCD UI), once.
