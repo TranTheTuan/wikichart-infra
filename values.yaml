@@ -2,7 +2,7 @@ replicaCount: 2
 image:
   repository: 22009988/wikichart
   # Bumped by the CD workflow in the timechart repo (sha-<7 chars of the commit>).
-  tag: sha-21b60cf
+  tag: sha-0bf253c
 ingress:
   # The k3s cluster's only ingress controller is Traefik (LoadBalancer 192.168.1.200).
   className: traefik
